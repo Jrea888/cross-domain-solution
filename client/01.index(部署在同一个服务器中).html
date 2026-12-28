@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        // 静态资源和API服务器部署在同一个服务器中 前端也使用 http://localhost:8000 访问 + /user/list
+        const xhr = new XMLHttpRequest();
+        // 1.原生
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                console.log("xhr：", JSON.parse(xhr.responseText));
+            }
+        }
+        xhr.open('GET', '/user/list');
+        xhr.send();
+
+        // 2. fetch
+        fetch('/user/list').then(async res => {
+            const data = await res.json();
+            console.log("fetch：", data);
+        });
+
+    </script>
+
+</body>
+
+</html>
